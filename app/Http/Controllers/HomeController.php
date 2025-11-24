@@ -2,22 +2,25 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Student;
+use App\Models\Teacher;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
     public function index()
     {
-        return view('home');
+        $totalStudents = Student::count();
+        $totalTeachers = Teacher::count();
+        return view('home', [
+            'total_students' => $totalStudents,
+            'total_teachers' => $totalTeachers,
+        ]); // Kita akan kembalikan view 'welcome' dulu
     }
 
-    public function about() // Method baru untuk halaman about
+    public function about() // Method baru untuk halaman About
     {
-        $namaAplikasi = "Aplikasi Web Sekolah";
-        $pengembang = "Faza Angga";
-        $tahun = 2025;
-
-        // Mengirim banyak variabel menggunakan fungsi compact()
-        return view('about', compact('namaAplikasi', 'pengembang', 'tahun'));
+        return view('about');
     }
+
 }

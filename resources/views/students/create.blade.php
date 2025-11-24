@@ -1,79 +1,74 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.main')
+@section('title', 'Tambah Siswa')
+@section('content')
+    <div class="container mx-auto py-12 px-4">
+        <div class="max-w-xl mx-auto p-8 bg-gray-800 rounded-3xl shadow-2xl border-2 border-sky-500">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-3xl font-bold text-white">Tambah Siswa Baru</h1>
+                <a href="{{ route('students.index') }}" class="text-gray-400 hover:text-white transition-colors duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-1" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M11 15l-3-3m0 0l3-3m-3 3h8M3 12a9 9 0 1118 0 9 9 0 01-18 0z" />
+                    </svg>
+                    Kembali
+                </a>
+            </div>
+            <form action="{{ route('students.store') }}" method="POST" class="space-y-4">
+                @csrf
+                <div>
+                    <label for="nis" class="block text-sm font-medium text-gray-300">NIS</label>
+                    <input type="text" name="nis" id="nis" required
+                        class="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-white focus:ring-sky-500 focus:border-sky-500">
+                </div>
+                <div>
+                    <label for="nama" class="block text-sm font-medium text-gray-300">Nama</label>
+                    <input type="text" name="nama" id="nama" required
+                        class="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-white focus:ring-sky-500 focus:border-sky-500">
+                </div>
+                <!-- Sisipkan di antara input Nama dan Tanggal Lahir -->
+                <div>
+                    <label for="school_class_id" class="block text-sm font-medium text-gray-300">Kelas</label>
+                    <select name="school_class_id" id="school_class_id" required
+                        class="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-white focus:ring-sky-500 focus:border-sky-500">
+                        <option value="">Pilih Kelas</option>
+                        @foreach ($classes as $class)
+                            <option value="{{ $class->id }}">{{ $class->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Siswa</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
+                <div>
+                    <label for="tanggal_lahir" class="block text-sm font-medium text-gray-300">Tanggal Lahir</label>
+                    <input type="date" name="tanggal_lahir" id="tanggal_lahir" required
+                        class="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-white focus:ring-sky-500 focus:border-sky-500">
+                </div>
+                <div>
+                    <label for="gender" class="block text-sm font-medium text-gray-300">Jenis Kelamin</label>
+                    <select name="gender" id="gender" required
+                        class="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-white">
+                        <option value="">Pilih Jenis Kelamin</option>
+                        <option value="L">Laki-laki</option>
+                        <option value="P">Perempuan</option>
+                    </select>
+                </div>
 
-<body class="bg-gradient-to-br from-green-50 to-green-100 min-h-screen flex items-center justify-center p-6">
-    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-lg overflow-hidden">
-        <!-- Header -->
-        <div class="bg-green-500 px-6 py-4">
-            <h1 class="text-2xl font-bold text-white text-center">Tambah Data Siswa</h1>
+                <div>
+                    <label for="alamat" class="block text-sm font-medium text-gray-300">Alamat</label>
+                    <textarea name="alamat" id="alamat" rows="3" required
+                        class="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-white focus:ring-sky-500 focus:border-sky-500"></textarea>
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-300">Email</label>
+                    <input type="email" name="email" id="email" required
+                        class="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-white focus:ring-sky-500 focus:border-sky-500">
+                </div>
+                <div class="mt-6">
+                    <button type="submit"
+                        class="w-full bg-sky-600 text-white py-2 px-4 rounded-md font-semibold hover:bg-sky-700 transition-colors duration-300">Simpan
+                        Data Siswa</button>
+                </div>
+            </form>
         </div>
-        
-        <!-- Form -->
-        <form action="{{ url('students') }}" method="POST" class="p-6 space-y-5">
-            @csrf
-
-            <!-- NIS -->
-            <div>
-                <label for="nis" class="block text-sm font-medium text-gray-700 mb-1">NIS</label>
-                <input type="text" name="nis" id="nis"
-                    class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-400 focus:border-green-400">
-            </div>
-
-            <!-- Nama -->
-            <div>
-                <label for="nama" class="block text-sm font-medium text-gray-700 mb-1">Nama</label>
-                <input type="text" name="nama" id="nama"
-                    class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-400 focus:border-green-400">
-            </div>
-
-            <!-- Tanggal Lahir -->
-            <div>
-                <label for="tanggal_lahir" class="block text-sm font-medium text-gray-700 mb-1">Tanggal Lahir</label>
-                <input type="date" name="tanggal_lahir" id="tanggal_lahir"
-                    class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-400 focus:border-green-400">
-            </div>
-
-            <!-- Gender -->
-            <div>
-                <label for="gender" class="block text-sm font-medium text-gray-700 mb-1">Jenis Kelamin</label>
-                <select name="gender" id="gender"
-                    class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-400 focus:border-green-400">
-                    <option value="">-- Pilih --</option>
-                    <option value="L">Laki-laki</option>
-                    <option value="P">Perempuan</option>
-                </select>
-            </div>
-
-            <!-- Alamat -->
-            <div>
-                <label for="alamat" class="block text-sm font-medium text-gray-700 mb-1">Alamat</label>
-                <textarea name="alamat" id="alamat" rows="3"
-                    class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-400 focus:border-green-400"></textarea>
-            </div>
-
-            <!-- Email -->
-            <div>
-                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
-                <input type="email" name="email" id="email"
-                    class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-400 focus:border-green-400">
-            </div>
-
-            <!-- Button -->
-            <div>
-                <button type="submit"
-                    class="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-3 rounded-lg shadow-md transition transform hover:scale-105">
-                    Simpan
-                </button>
-            </div>
-        </form>
     </div>
-</body>
-
-</html>
+@endsection

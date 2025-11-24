@@ -2,6 +2,7 @@
 namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Student; // Baris ini penting! Memanggil Model Student
+use App\Models\SchoolClass; 
 
 class StudentController extends Controller
 {
@@ -18,28 +19,45 @@ class StudentController extends Controller
      * Metode untuk menampilkan form penambahan data siswa.
      * Ini adalah bagian dari operasi 'Create'.
      */
-    public function create()
-    {
-        return view('students.create');
-    }
+public function create()
+{
+    $classes = SchoolClass::all();
+    return view('students.create', compact('classes'));
+}
+
+
     /**
      * Metode untuk menyimpan data baru yang dikirim dari form.
      * Ini adalah bagian dari operasi 'Create'.
      */
     public function store(Request $request)
-    {
-        Student::create($request->all());
-        return redirect('/students')->with('success', 'Data siswa berhasil 
-ditambahkan!');
-    }
+{
+    $request->validate([
+        'nis' => 'required|unique:students',
+        'nama' => 'required',
+        'school_class_id' => 'required',
+        'tanggal_lahir' => 'required|date',
+        'gender' => 'required|in:L,P',
+        'alamat' => 'required',
+        'email' => 'required|email|unique:students',
+    ]);
+
+    Student::create($request->only([
+        'nis', 'nama', 'school_class_id', 'tanggal_lahir', 'gender', 'alamat', 'email'
+    ]));
+
+    return redirect('/students')->with('success', 'Data siswa berhasil ditambahkan!');
+}
+
     /**
      * Metode untuk menampilkan form pengeditan data siswa.
      * Ini adalah bagian dari operasi 'Update'.
      */
-    public function edit(Student $student)
-    {
-        return view('students.edit', compact('student'));
-    }
+public function edit(Student $student)
+{
+    $classes = SchoolClass::all();
+    return view('students.edit', compact('student', 'classes'));
+}
     /**
      * Metode untuk memperbarui data yang sudah ada.
      * Ini adalah bagian dari operasi 'Update'.
@@ -61,3 +79,4 @@ diperbarui!');
 dihapus!');
     }
 }
+

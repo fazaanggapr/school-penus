@@ -1,96 +1,52 @@
-<!DOCTYPE html>
-<html lang="id">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Guru</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        .btn-3d {
-            background: linear-gradient(145deg, #4f46e5, #3b82f6);
-            box-shadow: 0 6px 0 #1e3a8a, 0 4px 15px rgba(0, 0, 0, 0.2);
-            transition: all 0.15s ease-in-out;
-        }
-
-        .btn-3d:active {
-            transform: translateY(4px);
-            box-shadow: 0 2px 0 #1e3a8a, 0 2px 8px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn-danger {
-            background: linear-gradient(145deg, #dc2626, #ef4444);
-            box-shadow: 0 6px 0 #991b1b, 0 4px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn-danger:active {
-            transform: translateY(4px);
-            box-shadow: 0 2px 0 #991b1b, 0 2px 8px rgba(0, 0, 0, 0.2);
-        }
-    </style>
-</head>
-
-<body class="bg-gradient-to-br from-gray-100 to-gray-200 min-h-screen p-6 font-sans">
-    <div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-2xl p-6">
-        <div class="flex justify-between items-center mb-6">
-            <h1 class="text-3xl font-extrabold text-gray-800">📚 Data Guru</h1>
-            <a href="{{ url('teachers/create') }}" class="btn-3d text-white font-bold py-3 px-5 rounded-lg text-lg">
-                ➕ Tambah Data
-            </a>
-        </div>
-
-        <!-- Notifikasi Success -->
-        @if(session('success'))
-            <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-4 rounded-lg">
-                {{ session('success') }}
-            </div>
-        @endif
-
-        <!-- Tabel Data -->
-        <div class="overflow-x-auto">
-            <table class="w-full border-collapse">
-                <thead>
-                    <tr class="bg-indigo-600 text-white">
-                        <th class="py-3 px-4 text-left">#</th>
-                        <th class="py-3 px-4 text-left">NIP</th>
-                        <th class="py-3 px-4 text-left">Nama</th>
-                        <th class="py-3 px-4 text-left">Email</th>
-                        <th class="py-3 px-4 text-left">Bidang Studi</th>
-                        <th class="py-3 px-4 text-center">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($teachers as $teacher)
-                        <tr class="border-b hover:bg-gray-100 transition">
-                            <td class="py-3 px-4">{{ $loop->iteration }}</td>
-                            <td class="py-3 px-4">{{ $teacher->nip }}</td>
-                            <td class="py-3 px-4">{{ $teacher->nama }}</td>
-                            <td class="py-3 px-4">{{ $teacher->email }}</td>
-                            <td class="py-3 px-4">{{ $teacher->bidang_studi }}</td>
-                            <td class="py-3 px-4 flex justify-center gap-2">
-                                <a href="{{ url('teachers/' . $teacher->id . '/edit') }}"
-                                    class="btn-3d text-white font-bold py-2 px-4 rounded-lg text-sm">
-                                    ✏ Edit
-                                </a>
-                                <form action="{{ url('teachers/' . $teacher->id) }}" method="POST"
-                                    onsubmit="return confirm('Yakin ingin menghapus data ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn-danger text-white font-bold py-2 px-4 rounded-lg text-sm">
-                                        🗑 Hapus
-                                    </button>
-                                </form>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="6" class="text-center py-4 text-gray-500">Belum ada data guru.</td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
+@extends('layouts.main')
+@section('title', 'Daftar Guru')
+@section('content')
+<div class="container mx-auto py-12 px-4">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold text-white">Daftar Guru</h1>
+        <a href="{{ route('teachers.create') }}" class="bg-sky-600 text-white px-6 py-2 rounded-full font-semibold shadow-lg hover:bg-sky-700 transition-colors duration-300">
+            + Tambah Guru
+        </a>
     </div>
-</body>
-
-</html>
+    @if (session('success'))
+        <div class="bg-green-500 text-white px-4 py-3 rounded-lg relative mb-6 text-center shadow-md animate-fade-in-down">
+            <span class="block sm:inline">{{ session('success') }}</span>
+        </div>
+    @endif
+    <div class="bg-gray-800 rounded-2xl shadow-2xl overflow-x-auto border border-gray-700">
+        <table class="min-w-full divide-y divide-gray-700">
+            <thead class="bg-gray-700">
+                <tr>
+                    <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">#</th>
+                    <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">NIP</th>
+                    <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">Nama</th>
+                    <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">Email</th>
+                    <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">Bidang Studi</th>
+                    <th scope="col" class="px-6 py-4 text-center text-xs font-semibold text-gray-400 uppercase tracking-wider">Aksi</th>
+                </tr>
+            </thead>
+            <tbody class="bg-gray-800 divide-y divide-gray-700">
+                @foreach($teachers as $teacher)
+                <tr class="hover:bg-gray-700 transition-colors duration-200">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">{{ $loop->iteration }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">{{ $teacher->nip }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">{{ $teacher->nama }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">{{ $teacher->email }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">{{ $teacher->bidang_studi }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-center">
+                        <div class="flex justify-center space-x-2">
+                            <a href="{{ route('teachers.edit', $teacher->id) }}" class="bg-yellow-500 text-white px-4 py-2 rounded-md hover:bg-yellow-600 transition-colors duration-200">Edit</a>
+                            <form action="{{ route('teachers.destroy', $teacher->id) }}" method="POST" class="inline-block">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 transition-colors duration-200" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">Hapus</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+</div>
+@endsection
