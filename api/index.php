@@ -4,20 +4,21 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
-// Set direktori temporary untuk compiled views
+// Mengatur direktori kompilasi view dan cache ke /tmp (direktori yang dapat ditulis di Vercel)
 $_ENV['VIEW_COMPILED_PATH'] = '/tmp';
 putenv('VIEW_COMPILED_PATH=/tmp');
 
-// Load Autoloader
+// Load Autoloader bawaan Composer
 require __DIR__ . '/../vendor/autoload.php';
 
 // Bootstrap aplikasi Laravel 12
 $app = require_once __DIR__ . '/../bootstrap/app.php';
 
-// Paksa eksekusi booting pada aplikasi
-$app->boot();
+// Daftarkan FilesystemServiceProvider & ViewServiceProvider secara eksplisit
+$app->register(\Illuminate\Filesystem\FilesystemServiceProvider::class);
+$app->register(\Illuminate\View\ViewServiceProvider::class);
 
-// Handle request
+// Jalankan penanganan HTTP request
 $app->handleRequest(
     Request::capture()
 );
