@@ -4,19 +4,30 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
-// Mengatur direktori kompilasi view dan cache ke /tmp (direktori yang dapat ditulis di Vercel)
+// Konfigurasi direktori temporary untuk compiled views di lingkungan read-only Vercel
 $_ENV['VIEW_COMPILED_PATH'] = '/tmp';
 putenv('VIEW_COMPILED_PATH=/tmp');
 
-// Load Autoloader bawaan Composer
+// Load Autoloader
 require __DIR__ . '/../vendor/autoload.php';
 
 // Bootstrap aplikasi Laravel 12
 $app = require_once __DIR__ . '/../bootstrap/app.php';
 
-// Daftarkan FilesystemServiceProvider & ViewServiceProvider secara eksplisit
-$app->register(\Illuminate\Filesystem\FilesystemServiceProvider::class);
-$app->register(\Illuminate\View\ViewServiceProvider::class);
+// Daftarkan Service Providers bawaan yang dibutuhkan runtime Vercel
+$providers = [
+    \Illuminate\Events\EventServiceProvider::class,
+    \Illuminate\Filesystem\FilesystemServiceProvider::class,
+    \Illuminate\Translation\TranslationServiceProvider::class,
+    \Illuminate\View\ViewServiceProvider::class,
+    \Illuminate\Session\SessionServiceProvider::class,
+    \Illuminate\Cookie\CookieServiceProvider::class,
+    \Illuminate\Database\DatabaseServiceProvider::class,
+];
+
+foreach ($providers as $provider) {
+    $app->register($provider);
+}
 
 // Jalankan penanganan HTTP request
 $app->handleRequest(
